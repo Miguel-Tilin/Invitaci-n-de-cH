@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pijamada Real | LvL 70</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --dj-silver: #c0c0c0;
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--dj-silver);
+            font-family: 'Rajdhani', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Efecto de viñeta oscura */
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, transparent 40%, #000 90%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            background: rgba(10, 10, 10, 0.85);
+            border: 1px solid rgba(192, 192, 192, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 380px;
+            width: 100%;
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 243, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Borde animado Gamer */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, transparent, var(--dj-silver), transparent, var(--neon-blue));
+            z-index: -1;
+            border-radius: 22px;
+            background-size: 400%;
+            animation: borderGlow 10s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: white;
+            font-size: 26px;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .host {
+            font-size: 14px;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+
+        /* SECCIÓN DON JULIO */
+        .dj-badge {
+            margin: 20px auto;
+            position: relative;
+            width: 120px;
+        }
+
+        /* IMPORTANTE: Si tienes la imagen real de la botella (PNG sin fondo), 
+           reemplaza el src de abajo. Si no, dejará este estilo elegante.
+        */
+        .bottle-img {
+            width: 100%;
+            max-width: 100px;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.2));
+            display: block;
+            margin: 0 auto;
+        }
+
+        .dj-logo-text {
+            border: 2px solid var(--dj-silver);
+            color: var(--dj-silver);
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 15px;
+            font-size: 32px;
+            margin-top: 10px;
+            background: rgba(0,0,0,0.5);
+            box-shadow: 0 0 15px rgba(192,192,192,0.2);
+        }
+
+        .info-box {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            padding: 15px 0;
+            margin: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .label {
+            font-size: 12px;
+            color: #666;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .data {
+            font-size: 18px;
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        /* INPUTS GAMER */
+        input[type="text"] {
+            width: 85%;
+            padding: 15px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid #333;
+            color: var(--neon-blue);
+            text-align: center;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            outline: none;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+        }
+
+        button {
+            background: white;
+            color: black;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 900;
+            font-size: 18px;
+            border: none;
+            padding: 15px 40px;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 2px;
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 90% 100%, 0 100%);
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        button:hover {
+            background: var(--neon-blue);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-blue);
+            transform: translateY(-2px);
+        }
+
+        /* LISTA DE JUGADORES */
+        .squad-list {
+            margin-top: 30px;
+            display: none;
+            text-align: left;
+        }
+
+        .squad-title {
+            color: var(--dj-silver);
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        /* Scrollbar personalizada */
+        ul::-webkit-scrollbar { width: 5px; }
+        ul::-webkit-scrollbar-track { background: #111; }
+        ul::-webkit-scrollbar-thumb { background: #333; }
+
+        li {
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 5px;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            border-left: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        li:hover {
+            border-left: 2px solid var(--neon-blue);
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            background-color: #0f0;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #0f0;
+            display: inline-block;
+        }
+
+        .notification {
+            height: 20px;
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* ANIMACIÓN DE ENTRADA */
+        .fade-in { animation: fadeIn 0.8s ease-in forwards; opacity: 0; }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="container fade-in">
+        <h1>Pijamada Real</h1>
+        <div class="host">Hosted by Christian Alejandro</div>
+
+        <div class="dj-badge">
+            <img src="https://i.imgur.com/L53tT2B.png" alt="Don Julio 70" class="bottle-img" onerror="this.style.display='none'; document.querySelector('.dj-logo-text').style.display='inline-block'">
+            
+            <div class="dj-logo-text" style="display:none;">70</div>
+        </div>
+        
+        <div style="font-size: 10px; letter-spacing: 3px; color: #888; margin-top: -10px; margin-bottom: 20px;">
+            POWERED BY DON JULIO
+        </div>
+
+        <div class="info-box">
+            <div class="label">LOCATION DATA</div>
+            <div class="data">Estocolmo 525</div>
+            <div style="font-size: 12px; color: #888;">Col. Andrade</div>
+        </div>
+
+        <div id="rsvp-section">
+            <p style="font-size: 12px; color: #aaa;">INGRESA TU ID DE JUGADOR</p>
+            <input type="text" id="guestName" placeholder="Nombre / Gamertag" autocomplete="off">
+            <button onclick="confirmarAsistencia()">JOIN LOBBY</button>
+            <div class="notification" id="notification"></div>
+        </div>
+
+        <div class="squad-list" id="listSection">
+            <div class="squad-title">
+                <span>SQUAD CONFIRMADO</span>
+                <span style="color: var(--neon-blue); font-size: 12px;">ONLINE</span>
+            </div>
+            <ul id="guestListUl">
+                </ul>
+            <p style="font-size: 10px; color: #555; margin-top: 15px; letter-spacing: 2px;">
+                // SYSTEM: SLOT RESERVED
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos simulada
+        let squad = [
+            { name: "Christian (Host)", role: "Admin" },
+            { name: "Mariana L.", role: "Player" },
+            { name: "El Ruso", role: "Tank" },
+            { name: "Andrea G.", role: "Support" }
+        ];
+
+        function confirmarAsistencia() {
+            const nameInput = document.getElementById('guestName');
+            const name = nameInput.value.trim();
+            const notification = document.getElementById('notification');
+            const listSection = document.getElementById('listSection');
+            const rsvpSection = document.getElementById('rsvp-section');
+            const btn = document.querySelector('button');
+
+            if (name === "") {
+                notification.style.color = "#ff3333";
+                notification.textContent = "⚠ ERROR: NOMBRE REQUERIDO";
+                return;
+            }
+
+            // Efecto de carga Gamer
+            btn.innerHTML = "CONNECTING...";
+            btn.style.background = "#333";
+            btn.style.color = "#fff";
+            
+            setTimeout(() => {
+                squad.push({ name: name, role: "New Player" });
+                localStorage.setItem('invitado_gamer', name);
+                renderizarLista();
+                
+                // Transición
+                rsvpSection.style.display = 'none';
+                listSection.style.display = 'block';
+                listSection.classList.add('fade-in');
+            }, 1000);
+        }
+
+        function renderizarLista() {
+            const ul = document.getElementById('guestListUl');
+            ul.innerHTML = "";
+
+            squad.forEach(player => {
+                let li = document.createElement('li');
+                li.innerHTML = `
+                    <span style="font-weight: bold; color: #e0e0e0;">${player.name}</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-size:10px; color:#666;">[READY]</span>
+                        <span class="status-dot"></span>
+                    </div>
+                `;
+                ul.appendChild(li);
+            });
+        }
+
+        window.onload = function() {
+            const yaConfirmo = localStorage.getItem('invitado_gamer');
+            if (yaConfirmo) {
+                // Evitar duplicados visuales al recargar
+                const existe = squad.some(p => p.name === yaConfirmo);
+                if (!existe) {
+                    squad.push({ name: yaConfirmo, role: "Returning" });
+                }
+                document.getElementById('rsvp-section').style.display = 'none';
+                document.getElementById('listSection').style.display = 'block';
+                renderizarLista();
+            }
+        };
+    </script>
+
+</body>
+</html>
